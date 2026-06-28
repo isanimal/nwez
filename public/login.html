@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in - ChronoTask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">••</span>
+        ChronoTask
+      </a>
+      <section class="auth-card">
+        <span class="pill">Workspace</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to continue managing your team's priorities.</p>
+        <form id="loginForm" class="login-form">
+          <label>
+            Username
+            <input name="username" autocomplete="username" placeholder="amanda" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="form-message" id="formMessage" role="alert"></p>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+      </section>
+    </main>
+    <script src="/login.js"></script>
+  </body>
+</html>

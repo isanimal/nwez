@@ -1,0 +1,39 @@
+dn: ou=people,dc=chronotask,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: uid=amanda,ou=people,dc=chronotask,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: Amanda Patterson
+sn: Patterson
+uid: amanda
+mail: amanda@chronotask.local
+title: Operations Lead
+userPassword: amanda123
+
+dn: uid=jane,ou=people,dc=chronotask,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: Jane Fox
+sn: Fox
+uid: jane
+mail: jane@chronotask.local
+title: Product Manager
+userPassword: jane123
+
+dn: uid=admin,ou=people,dc=chronotask,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: Admin User
+sn: User
+uid: admin
+mail: admin@chronotask.local
+title: Workspace Admin
+userPassword: admin123

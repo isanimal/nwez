@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - ChronoTask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <aside class="dashboard-sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">••</span>
+        ChronoTask
+      </a>
+      <nav>
+        <a class="active" href="/dashboard">Home</a>
+        <a href="#">My Tasks</a>
+        <a href="#">Inbox</a>
+        <a href="#">Reports</a>
+      </nav>
+    </aside>
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <span id="todayLabel"></span>
+          <h1 id="greeting">Good morning</h1>
+        </div>
+        <button class="button button-ghost" id="logoutButton" type="button">Sign out</button>
+      </header>
+      <section class="dashboard-grid">
+        <article class="work-card tasks-card">
+          <h2>Today's priorities</h2>
+          <label><input type="checkbox" checked /> Review campaign progress</label>
+          <label><input type="checkbox" /> Confirm launch checklist</label>
+          <label><input type="checkbox" /> Share weekly notes with the team</label>
+        </article>
+        <article class="work-card">
+          <h2>Time tracker</h2>
+          <strong class="big-number">04:21:58</strong>
+          <div class="control-dots"><span></span><span></span></div>
+        </article>
+        <article class="work-card">
+          <h2>Team workload</h2>
+          <div class="donut">75%</div>
+        </article>
+        <article class="work-card wide-card">
+          <h2>Project timeline</h2>
+          <div class="timeline dashboard-timeline">
+            <b style="width: 64%">Launch plan</b>
+            <b style="width: 44%">Brand assets</b>
+            <b style="width: 52%">Weekly report</b>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="/dashboard.js"></script>
+  </body>
+</html>

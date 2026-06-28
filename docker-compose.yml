@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      SESSION_SECRET: local-development-secret-change-me
+      LDAP_URL: ldap://ldap:389
+      LDAP_BASE_DN: dc=chronotask,dc=local
+      LDAP_BIND_DN: cn=admin,dc=chronotask,dc=local
+      LDAP_BIND_PASSWORD: adminpassword
+    depends_on:
+      ldap:
+        condition: service_healthy
+
+  ldap:
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_ORGANISATION: ChronoTask
+      LDAP_DOMAIN: chronotask.local
+      LDAP_ADMIN_PASSWORD: adminpassword
+    ports:
+      - "127.0.0.1:1389:389"
+    volumes:
+      - ./ldap/ldifs:/container/service/slapd/assets/config/bootstrap/ldif/custom:ro
+    command: --copy-service
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "ldapsearch -x -H ldap://localhost:389 -D cn=admin,dc=chronotask,dc=local -w adminpassword -b dc=chronotask,dc=local uid=amanda >/dev/null"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
